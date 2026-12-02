@@ -30,7 +30,7 @@ namespace Fal
         public required global::Fal.EstimatePricingResponseVariant1Status Status { get; set; }
 
         /// <summary>
-        /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("confidence")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Fal.JsonConverters.EstimatePricingResponseVariant1ConfidenceJsonConverter))]
@@ -66,7 +66,7 @@ namespace Fal
         /// complete only if every item is.
         /// </param>
         /// <param name="confidence">
-        /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </param>
         /// <param name="items">
         /// In request order.

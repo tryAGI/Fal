@@ -54,7 +54,7 @@ namespace Fal
         public string? Amount { get; set; }
 
         /// <summary>
-        /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("confidence")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Fal.JsonConverters.EstimatePricingResponseVariant1ItemPerRequestComponentConfidenceJsonConverter))]
@@ -80,7 +80,7 @@ namespace Fal
         /// Name and value pairs that select the rate, e.g. ['resolution', '2K'].
         /// </param>
         /// <param name="confidence">
-        /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </param>
         /// <param name="billingUnit">
         /// The unit the rate is per; null when unknown.
