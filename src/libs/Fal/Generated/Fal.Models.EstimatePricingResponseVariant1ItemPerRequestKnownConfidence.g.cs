@@ -11,11 +11,11 @@ namespace Fal
         /// <summary>
         ///
         /// </summary>
-        Exact,
+        Approximate,
         /// <summary>
         ///
         /// </summary>
-        Statistical,
+        Exact,
         /// <summary>
         ///
         /// </summary>
@@ -34,8 +34,8 @@ namespace Fal
         {
             return value switch
             {
+                EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Approximate => "approximate",
                 EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Exact => "exact",
-                EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Statistical => "statistical",
                 EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Unavailable => "unavailable",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -47,8 +47,8 @@ namespace Fal
         {
             return value switch
             {
+                "approximate" => EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Approximate,
                 "exact" => EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Exact,
-                "statistical" => EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Statistical,
                 "unavailable" => EstimatePricingResponseVariant1ItemPerRequestKnownConfidence.Unavailable,
                 _ => null,
             };

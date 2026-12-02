@@ -4,20 +4,20 @@
 namespace Fal
 {
     /// <summary>
-    /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+    /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
     /// </summary>
     public enum EstimatePricingResponseVariant1Confidence
     {
         /// <summary>
-        /// decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
+        /// </summary>
+        Approximate,
+        /// <summary>
+        /// decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </summary>
         Exact,
         /// <summary>
-        /// decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
-        /// </summary>
-        Statistical,
-        /// <summary>
-        /// decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </summary>
         Unavailable,
     }
@@ -34,8 +34,8 @@ namespace Fal
         {
             return value switch
             {
+                EstimatePricingResponseVariant1Confidence.Approximate => "approximate",
                 EstimatePricingResponseVariant1Confidence.Exact => "exact",
-                EstimatePricingResponseVariant1Confidence.Statistical => "statistical",
                 EstimatePricingResponseVariant1Confidence.Unavailable => "unavailable",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -47,8 +47,8 @@ namespace Fal
         {
             return value switch
             {
+                "approximate" => EstimatePricingResponseVariant1Confidence.Approximate,
                 "exact" => EstimatePricingResponseVariant1Confidence.Exact,
-                "statistical" => EstimatePricingResponseVariant1Confidence.Statistical,
                 "unavailable" => EstimatePricingResponseVariant1Confidence.Unavailable,
                 _ => null,
             };

@@ -4,20 +4,20 @@
 namespace Fal
 {
     /// <summary>
-    /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+    /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
     /// </summary>
     public enum EstimatePricingResponseVariant1ItemPerRequestComponentConfidence
     {
         /// <summary>
-        /// decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
+        /// </summary>
+        Approximate,
+        /// <summary>
+        /// decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </summary>
         Exact,
         /// <summary>
-        /// decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
-        /// </summary>
-        Statistical,
-        /// <summary>
-        /// decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </summary>
         Unavailable,
     }
@@ -34,8 +34,8 @@ namespace Fal
         {
             return value switch
             {
+                EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Approximate => "approximate",
                 EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Exact => "exact",
-                EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Statistical => "statistical",
                 EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Unavailable => "unavailable",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -47,8 +47,8 @@ namespace Fal
         {
             return value switch
             {
+                "approximate" => EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Approximate,
                 "exact" => EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Exact,
-                "statistical" => EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Statistical,
                 "unavailable" => EstimatePricingResponseVariant1ItemPerRequestComponentConfidence.Unavailable,
                 _ => null,
             };

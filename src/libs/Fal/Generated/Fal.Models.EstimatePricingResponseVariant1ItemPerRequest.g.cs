@@ -29,7 +29,7 @@ namespace Fal
         public string? Clamped { get; set; }
 
         /// <summary>
-        /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("confidence")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Fal.JsonConverters.EstimatePricingResponseVariant1ItemPerRequestConfidenceJsonConverter))]
@@ -72,7 +72,7 @@ namespace Fal
         /// One request's known amounts summed, in USD as a decimal string with 9 places, before percentage discounts.
         /// </param>
         /// <param name="confidence">
-        /// exact: decided by the input. statistical: predicted, the run may differ. unavailable: can't be known before the run.
+        /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </param>
         /// <param name="knownConfidence">
         /// The confidence of the parts that are known.
