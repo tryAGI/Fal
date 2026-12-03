@@ -181,9 +181,43 @@ namespace Fal
                             if (request.FileUpload != default)
                             {
 
+                                var __contentFileUpload = new global::System.Net.Http.ByteArrayContent(request.FileUpload ?? global::System.Array.Empty<byte>());
+                                __contentFileUpload.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue(
+                                    request.FileUploadname is null
+                                        ? "application/octet-stream"
+                                        : (global::System.IO.Path.GetExtension(request.FileUploadname) ?? string.Empty).ToLowerInvariant() switch
+                                        {
+                                            ".aac" => "audio/aac",
+                                            ".flac" => "audio/flac",
+                                            ".gif" => "image/gif",
+                                            ".jpeg" => "image/jpeg",
+                                            ".jpg" => "image/jpeg",
+                                            ".json" => "application/json",
+                                            ".m4a" => "audio/mp4",
+                                            ".mp3" => "audio/mpeg",
+                                            ".mp4" => "video/mp4",
+                                            ".mpeg" => "audio/mpeg",
+                                            ".mpga" => "audio/mpeg",
+                                            ".oga" => "audio/ogg",
+                                            ".ogg" => "audio/ogg",
+                                            ".opus" => "audio/ogg",
+                                            ".pdf" => "application/pdf",
+                                            ".png" => "image/png",
+                                            ".txt" => "text/plain",
+                                            ".wav" => "audio/wav",
+                                            ".weba" => "audio/webm",
+                                            ".webm" => "video/webm",
+                                            ".webp" => "image/webp",
+                                            _ => "application/octet-stream",
+                                        });
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.FileUpload.ToString() ?? string.Empty),
-                                    name: "\"file_upload\"");
+                                    content: __contentFileUpload,
+                                    name: "\"file_upload\"",
+                                    fileName: request.FileUploadname != null ? $"\"{request.FileUploadname}\"" : string.Empty);
+                                if (__contentFileUpload.Headers.ContentDisposition != null)
+                                {
+                                    __contentFileUpload.Headers.ContentDisposition.FileNameStar = null;
+                                }
 
                             }
 
@@ -642,19 +676,24 @@ namespace Fal
         /// <param name="fileUpload">
         /// Binary file content
         /// </param>
+        /// <param name="fileUploadname">
+        /// Binary file content
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<bool> ServerlessUploadLocalFileAsync(
             string targetPath,
             bool? unzip = default,
-            object? fileUpload = default,
+            byte[]? fileUpload = default,
+            string? fileUploadname = default,
             global::Fal.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __request = new global::Fal.ServerlessUploadLocalFileRequest
             {
                 FileUpload = fileUpload,
+                FileUploadname = fileUploadname,
             };
 
             return await ServerlessUploadLocalFileAsync(

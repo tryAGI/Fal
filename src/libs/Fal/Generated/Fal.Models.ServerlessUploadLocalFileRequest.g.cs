@@ -12,7 +12,13 @@ namespace Fal
         /// Binary file content
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("file_upload")]
-        public object? FileUpload { get; set; }
+        public byte[]? FileUpload { get; set; }
+
+        /// <summary>
+        /// Binary file content
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("file_uploadname")]
+        public string? FileUploadname { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -26,13 +32,18 @@ namespace Fal
         /// <param name="fileUpload">
         /// Binary file content
         /// </param>
+        /// <param name="fileUploadname">
+        /// Binary file content
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ServerlessUploadLocalFileRequest(
-            object? fileUpload)
+            byte[]? fileUpload,
+            string? fileUploadname)
         {
             this.FileUpload = fileUpload;
+            this.FileUploadname = fileUploadname;
         }
 
         /// <summary>
