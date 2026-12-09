@@ -13,16 +13,15 @@ namespace Fal
         /// input, and get back what it would cost if it succeeds. Each endpoint's own<br/>
         /// estimate reads the input to predict what the request uses (images, seconds,<br/>
         /// characters, ...), and the same pricing that bills the request prices it.<br/>
-        /// Amounts are decimal strings in USD **before percentage discounts**; your<br/>
-        /// account's discount is applied at billing. An estimate is advisory, not a price<br/>
+        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price before<br/>
+        /// any discount; your account's discount is applied at billing. An estimate is advisory, not a price<br/>
         /// lock, and estimating is never billed.<br/>
         /// - Up to 20 items per call, one request each<br/>
         /// - Items are priced on their own: one that can't be priced reports why in its<br/>
         ///   `error` and never fails the others<br/>
         /// - `status` is `partial` when something can't be predicted from the input<br/>
-        ///   (see `warnings`); `rated_amount` then sums only what can<br/>
-        /// - Endpoints without request-based pricing yet return `pricing_not_configured`<br/>
-        ///   or `estimate_not_registered`<br/>
+        ///   (see `warnings`); `cost_subtotal` then sums only what can<br/>
+        /// - Endpoints without request-based pricing yet return `not_supported`<br/>
         /// **Deprecated:** `estimate_type` with `historical_api_price` (calls ×<br/>
         /// historical cost per call) or `unit_price` (units × one unit price). They keep<br/>
         /// working for now; use `items` instead.<br/>
@@ -47,16 +46,15 @@ namespace Fal
         /// input, and get back what it would cost if it succeeds. Each endpoint's own<br/>
         /// estimate reads the input to predict what the request uses (images, seconds,<br/>
         /// characters, ...), and the same pricing that bills the request prices it.<br/>
-        /// Amounts are decimal strings in USD **before percentage discounts**; your<br/>
-        /// account's discount is applied at billing. An estimate is advisory, not a price<br/>
+        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price before<br/>
+        /// any discount; your account's discount is applied at billing. An estimate is advisory, not a price<br/>
         /// lock, and estimating is never billed.<br/>
         /// - Up to 20 items per call, one request each<br/>
         /// - Items are priced on their own: one that can't be priced reports why in its<br/>
         ///   `error` and never fails the others<br/>
         /// - `status` is `partial` when something can't be predicted from the input<br/>
-        ///   (see `warnings`); `rated_amount` then sums only what can<br/>
-        /// - Endpoints without request-based pricing yet return `pricing_not_configured`<br/>
-        ///   or `estimate_not_registered`<br/>
+        ///   (see `warnings`); `cost_subtotal` then sums only what can<br/>
+        /// - Endpoints without request-based pricing yet return `not_supported`<br/>
         /// **Deprecated:** `estimate_type` with `historical_api_price` (calls ×<br/>
         /// historical cost per call) or `unit_price` (units × one unit price). They keep<br/>
         /// working for now; use `items` instead.<br/>
@@ -81,16 +79,15 @@ namespace Fal
         /// input, and get back what it would cost if it succeeds. Each endpoint's own<br/>
         /// estimate reads the input to predict what the request uses (images, seconds,<br/>
         /// characters, ...), and the same pricing that bills the request prices it.<br/>
-        /// Amounts are decimal strings in USD **before percentage discounts**; your<br/>
-        /// account's discount is applied at billing. An estimate is advisory, not a price<br/>
+        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price before<br/>
+        /// any discount; your account's discount is applied at billing. An estimate is advisory, not a price<br/>
         /// lock, and estimating is never billed.<br/>
         /// - Up to 20 items per call, one request each<br/>
         /// - Items are priced on their own: one that can't be priced reports why in its<br/>
         ///   `error` and never fails the others<br/>
         /// - `status` is `partial` when something can't be predicted from the input<br/>
-        ///   (see `warnings`); `rated_amount` then sums only what can<br/>
-        /// - Endpoints without request-based pricing yet return `pricing_not_configured`<br/>
-        ///   or `estimate_not_registered`<br/>
+        ///   (see `warnings`); `cost_subtotal` then sums only what can<br/>
+        /// - Endpoints without request-based pricing yet return `not_supported`<br/>
         /// **Deprecated:** `estimate_type` with `historical_api_price` (calls ×<br/>
         /// historical cost per call) or `unit_price` (units × one unit price). They keep<br/>
         /// working for now; use `items` instead.<br/>

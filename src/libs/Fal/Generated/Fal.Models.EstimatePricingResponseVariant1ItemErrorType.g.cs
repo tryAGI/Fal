@@ -4,7 +4,7 @@
 namespace Fal
 {
     /// <summary>
-    /// Machine-readable reason.
+    /// Machine-readable reason. not_supported: the endpoint has no request estimates yet. estimate_unavailable: fal can't estimate the endpoint right now.
     /// </summary>
     public enum EstimatePricingResponseVariant1ItemErrorType
     {
@@ -13,33 +13,21 @@ namespace Fal
         /// </summary>
         EndpointNotFound,
         /// <summary>
-        ///
+        /// the endpoint has no request estimates yet. estimate_unavailable: fal can't estimate the endpoint right now.
         /// </summary>
-        EstimateNotRegistered,
-        /// <summary>
-        ///
-        /// </summary>
-        EstimatorError,
+        EstimateUnavailable,
         /// <summary>
         ///
         /// </summary>
         InvalidInput,
         /// <summary>
-        ///
+        /// the endpoint has no request estimates yet. estimate_unavailable: fal can't estimate the endpoint right now.
         /// </summary>
-        PricingNotConfigured,
-        /// <summary>
-        ///
-        /// </summary>
-        PricingUnloadable,
+        NotSupported,
         /// <summary>
         ///
         /// </summary>
         QuantityUnavailable,
-        /// <summary>
-        ///
-        /// </summary>
-        SchemaMismatch,
     }
 
     /// <summary>
@@ -55,13 +43,10 @@ namespace Fal
             return value switch
             {
                 EstimatePricingResponseVariant1ItemErrorType.EndpointNotFound => "endpoint_not_found",
-                EstimatePricingResponseVariant1ItemErrorType.EstimateNotRegistered => "estimate_not_registered",
-                EstimatePricingResponseVariant1ItemErrorType.EstimatorError => "estimator_error",
+                EstimatePricingResponseVariant1ItemErrorType.EstimateUnavailable => "estimate_unavailable",
                 EstimatePricingResponseVariant1ItemErrorType.InvalidInput => "invalid_input",
-                EstimatePricingResponseVariant1ItemErrorType.PricingNotConfigured => "pricing_not_configured",
-                EstimatePricingResponseVariant1ItemErrorType.PricingUnloadable => "pricing_unloadable",
+                EstimatePricingResponseVariant1ItemErrorType.NotSupported => "not_supported",
                 EstimatePricingResponseVariant1ItemErrorType.QuantityUnavailable => "quantity_unavailable",
-                EstimatePricingResponseVariant1ItemErrorType.SchemaMismatch => "schema_mismatch",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -73,13 +58,10 @@ namespace Fal
             return value switch
             {
                 "endpoint_not_found" => EstimatePricingResponseVariant1ItemErrorType.EndpointNotFound,
-                "estimate_not_registered" => EstimatePricingResponseVariant1ItemErrorType.EstimateNotRegistered,
-                "estimator_error" => EstimatePricingResponseVariant1ItemErrorType.EstimatorError,
+                "estimate_unavailable" => EstimatePricingResponseVariant1ItemErrorType.EstimateUnavailable,
                 "invalid_input" => EstimatePricingResponseVariant1ItemErrorType.InvalidInput,
-                "pricing_not_configured" => EstimatePricingResponseVariant1ItemErrorType.PricingNotConfigured,
-                "pricing_unloadable" => EstimatePricingResponseVariant1ItemErrorType.PricingUnloadable,
+                "not_supported" => EstimatePricingResponseVariant1ItemErrorType.NotSupported,
                 "quantity_unavailable" => EstimatePricingResponseVariant1ItemErrorType.QuantityUnavailable,
-                "schema_mismatch" => EstimatePricingResponseVariant1ItemErrorType.SchemaMismatch,
                 _ => null,
             };
         }
