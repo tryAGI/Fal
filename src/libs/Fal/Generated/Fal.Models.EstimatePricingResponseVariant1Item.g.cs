@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Fal
@@ -58,9 +60,16 @@ namespace Fal
         public global::Fal.EstimatePricingResponseVariant1ItemError? Error { get; set; }
 
         /// <summary>
-        /// The request's price, in USD as a decimal string with 9 places, before percentage discounts.
+        /// The request's price, in USD as a decimal string with 9 places, at list price before any discount.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cost_subtotal")]
+        public string? CostSubtotal { get; set; }
+
+        /// <summary>
+        /// Deprecated: use cost_subtotal. Same value as cost_subtotal.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("rated_amount")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string? RatedAmount { get; set; }
 
         /// <summary>
@@ -105,8 +114,8 @@ namespace Fal
         /// <param name="error">
         /// Why the item has no quote; null unless status is unavailable.
         /// </param>
-        /// <param name="ratedAmount">
-        /// The request's price, in USD as a decimal string with 9 places, before percentage discounts.
+        /// <param name="costSubtotal">
+        /// The request's price, in USD as a decimal string with 9 places, at list price before any discount.
         /// </param>
         /// <param name="perRequest">
         /// One request's price; null when status is unavailable.
@@ -125,7 +134,7 @@ namespace Fal
             global::Fal.EstimatePricingResponseVariant1ItemStatus status,
             global::System.Collections.Generic.IList<global::Fal.EstimatePricingResponseVariant1ItemWarning> warnings,
             global::Fal.EstimatePricingResponseVariant1ItemError? error,
-            string? ratedAmount,
+            string? costSubtotal,
             global::Fal.EstimatePricingResponseVariant1ItemPerRequest? perRequest,
             string? pricedAs)
         {
@@ -136,7 +145,7 @@ namespace Fal
             this.Status = status;
             this.Warnings = warnings ?? throw new global::System.ArgumentNullException(nameof(warnings));
             this.Error = error;
-            this.RatedAmount = ratedAmount;
+            this.CostSubtotal = costSubtotal;
             this.PerRequest = perRequest;
             this.PricedAs = pricedAs;
         }

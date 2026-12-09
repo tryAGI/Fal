@@ -9,7 +9,7 @@ namespace Fal
     public sealed partial class EstimatePricingResponseVariant1ItemError
     {
         /// <summary>
-        /// Machine-readable reason.
+        /// Machine-readable reason. not_supported: the endpoint has no request estimates yet. estimate_unavailable: fal can't estimate the endpoint right now.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Fal.JsonConverters.EstimatePricingResponseVariant1ItemErrorTypeJsonConverter))]
@@ -39,7 +39,7 @@ namespace Fal
         /// Initializes a new instance of the <see cref="EstimatePricingResponseVariant1ItemError" /> class.
         /// </summary>
         /// <param name="type">
-        /// Machine-readable reason.
+        /// Machine-readable reason. not_supported: the endpoint has no request estimates yet. estimate_unavailable: fal can't estimate the endpoint right now.
         /// </param>
         /// <param name="message">
         /// Human-readable reason.

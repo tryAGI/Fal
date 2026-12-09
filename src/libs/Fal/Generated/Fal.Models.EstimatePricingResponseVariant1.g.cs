@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Fal
@@ -38,9 +40,16 @@ namespace Fal
         public required global::Fal.EstimatePricingResponseVariant1Confidence Confidence { get; set; }
 
         /// <summary>
-        /// The items' sum; null when any item is unavailable, in USD as a decimal string with 9 places, before percentage discounts.
+        /// The items' sum; null when any item is unavailable, in USD as a decimal string with 9 places, at list price before any discount.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cost_subtotal")]
+        public string? CostSubtotal { get; set; }
+
+        /// <summary>
+        /// Deprecated: use cost_subtotal. Same value as cost_subtotal.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("rated_amount")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string? RatedAmount { get; set; }
 
         /// <summary>
@@ -74,8 +83,8 @@ namespace Fal
         /// <param name="currency">
         /// Three-letter currency code (ISO 4217), 'USD'.
         /// </param>
-        /// <param name="ratedAmount">
-        /// The items' sum; null when any item is unavailable, in USD as a decimal string with 9 places, before percentage discounts.
+        /// <param name="costSubtotal">
+        /// The items' sum; null when any item is unavailable, in USD as a decimal string with 9 places, at list price before any discount.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -86,13 +95,13 @@ namespace Fal
             global::Fal.EstimatePricingResponseVariant1Confidence confidence,
             global::System.Collections.Generic.IList<global::Fal.EstimatePricingResponseVariant1Item> items,
             string? currency,
-            string? ratedAmount)
+            string? costSubtotal)
         {
             this.Currency = currency;
             this.EstimatedAt = estimatedAt ?? throw new global::System.ArgumentNullException(nameof(estimatedAt));
             this.Status = status;
             this.Confidence = confidence;
-            this.RatedAmount = ratedAmount;
+            this.CostSubtotal = costSubtotal;
             this.Items = items ?? throw new global::System.ArgumentNullException(nameof(items));
         }
 

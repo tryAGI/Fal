@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace Fal
@@ -16,14 +18,21 @@ namespace Fal
         public required global::System.Collections.Generic.IList<global::Fal.EstimatePricingResponseVariant1ItemPerRequestComponent> Components { get; set; }
 
         /// <summary>
-        /// One request's known amounts summed, in USD as a decimal string with 9 places, before percentage discounts.
+        /// One request's known amounts summed, in USD as a decimal string with 9 places, at list price before any discount.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("rated_amount")]
+        [global::System.Text.Json.Serialization.JsonPropertyName("cost_subtotal")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string RatedAmount { get; set; }
+        public required string CostSubtotal { get; set; }
 
         /// <summary>
-        /// 'minimum' or 'maximum' when that bound set rated_amount; null when neither did.
+        /// Deprecated: use cost_subtotal. Same value as cost_subtotal.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("rated_amount")]
+        [global::System.Obsolete("This property marked as deprecated.")]
+        public string? RatedAmount { get; set; }
+
+        /// <summary>
+        /// 'minimum' or 'maximum' when that bound set cost_subtotal; null when neither did.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("clamped")]
         public string? Clamped { get; set; }
@@ -68,8 +77,8 @@ namespace Fal
         /// <param name="components">
         /// What one request uses and what each part costs.
         /// </param>
-        /// <param name="ratedAmount">
-        /// One request's known amounts summed, in USD as a decimal string with 9 places, before percentage discounts.
+        /// <param name="costSubtotal">
+        /// One request's known amounts summed, in USD as a decimal string with 9 places, at list price before any discount.
         /// </param>
         /// <param name="confidence">
         /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
@@ -78,7 +87,7 @@ namespace Fal
         /// The confidence of the parts that are known.
         /// </param>
         /// <param name="clamped">
-        /// 'minimum' or 'maximum' when that bound set rated_amount; null when neither did.
+        /// 'minimum' or 'maximum' when that bound set cost_subtotal; null when neither did.
         /// </param>
         /// <param name="minimum">
         /// The price's lower bound, if the pricing has one.
@@ -91,7 +100,7 @@ namespace Fal
 #endif
         public EstimatePricingResponseVariant1ItemPerRequest(
             global::System.Collections.Generic.IList<global::Fal.EstimatePricingResponseVariant1ItemPerRequestComponent> components,
-            string ratedAmount,
+            string costSubtotal,
             global::Fal.EstimatePricingResponseVariant1ItemPerRequestConfidence confidence,
             global::Fal.EstimatePricingResponseVariant1ItemPerRequestKnownConfidence knownConfidence,
             string? clamped,
@@ -99,7 +108,7 @@ namespace Fal
             string? maximum)
         {
             this.Components = components ?? throw new global::System.ArgumentNullException(nameof(components));
-            this.RatedAmount = ratedAmount ?? throw new global::System.ArgumentNullException(nameof(ratedAmount));
+            this.CostSubtotal = costSubtotal ?? throw new global::System.ArgumentNullException(nameof(costSubtotal));
             this.Clamped = clamped;
             this.Confidence = confidence;
             this.KnownConfidence = knownConfidence;
