@@ -1,0 +1,110 @@
+
+#nullable enable
+
+namespace Fal
+{
+    /// <summary>
+    /// A spending alert to create
+    /// </summary>
+    public sealed partial class CreateSpendingAlertRequest
+    {
+        /// <summary>
+        /// What the control applies to: `team` covers all spend on the team, `api_key` one API key. Controls on a member are made in the dashboard.<br/>
+        /// Example: api_key
+        /// </summary>
+        /// <example>api_key</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("subject_type")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Fal.JsonConverters.CreateSpendingAlertRequestSubjectTypeJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::Fal.CreateSpendingAlertRequestSubjectType SubjectType { get; set; }
+
+        /// <summary>
+        /// The key ID for an `api_key` subject. Omit it for `team`: the control covers the team it is created on.<br/>
+        /// Example: a1b2c3d4e5f6
+        /// </summary>
+        /// <example>a1b2c3d4e5f6</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("subject_id")]
+        public string? SubjectId { get; set; }
+
+        /// <summary>
+        /// Window the threshold applies to, in UTC<br/>
+        /// Example: monthly
+        /// </summary>
+        /// <example>monthly</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("period")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Fal.JsonConverters.CreateSpendingAlertRequestPeriodJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::Fal.CreateSpendingAlertRequestPeriod Period { get; set; }
+
+        /// <summary>
+        /// Spend in the period, in US cents, that triggers the alert<br/>
+        /// Example: 50000
+        /// </summary>
+        /// <example>50000</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("threshold_cents")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required int ThresholdCents { get; set; }
+
+        /// <summary>
+        /// Also place a spending lock on the subject when the threshold is reached. Defaults to false; needs spending locks enabled on the account.<br/>
+        /// Example: true
+        /// </summary>
+        /// <example>true</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("auto_lock")]
+        public bool? AutoLock { get; set; }
+
+        /// <summary>
+        /// Additional properties that are not explicitly defined in the schema
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CreateSpendingAlertRequest" /> class.
+        /// </summary>
+        /// <param name="subjectType">
+        /// What the control applies to: `team` covers all spend on the team, `api_key` one API key. Controls on a member are made in the dashboard.<br/>
+        /// Example: api_key
+        /// </param>
+        /// <param name="period">
+        /// Window the threshold applies to, in UTC<br/>
+        /// Example: monthly
+        /// </param>
+        /// <param name="thresholdCents">
+        /// Spend in the period, in US cents, that triggers the alert<br/>
+        /// Example: 50000
+        /// </param>
+        /// <param name="subjectId">
+        /// The key ID for an `api_key` subject. Omit it for `team`: the control covers the team it is created on.<br/>
+        /// Example: a1b2c3d4e5f6
+        /// </param>
+        /// <param name="autoLock">
+        /// Also place a spending lock on the subject when the threshold is reached. Defaults to false; needs spending locks enabled on the account.<br/>
+        /// Example: true
+        /// </param>
+#if NET7_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+#endif
+        public CreateSpendingAlertRequest(
+            global::Fal.CreateSpendingAlertRequestSubjectType subjectType,
+            global::Fal.CreateSpendingAlertRequestPeriod period,
+            int thresholdCents,
+            string? subjectId,
+            bool? autoLock)
+        {
+            this.SubjectType = subjectType;
+            this.SubjectId = subjectId;
+            this.Period = period;
+            this.ThresholdCents = thresholdCents;
+            this.AutoLock = autoLock;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CreateSpendingAlertRequest" /> class.
+        /// </summary>
+        public CreateSpendingAlertRequest()
+        {
+        }
+
+    }
+}

@@ -83,6 +83,20 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateApiKeyRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateApiKeyRequestPreset), TypeInfoPropertyName = "CreateApiKeyRequestPreset2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertRequestSubjectType), TypeInfoPropertyName = "CreateSpendingAlertRequestSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertRequestPeriod), TypeInfoPropertyName = "CreateSpendingAlertRequestPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockRequestSubjectType), TypeInfoPropertyName = "CreateSpendingLockRequestSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertRequestSubjectType), TypeInfoPropertyName = "CreateOrganizationSpendingAlertRequestSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertRequestPeriod), TypeInfoPropertyName = "CreateOrganizationSpendingAlertRequestPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockRequestSubjectType), TypeInfoPropertyName = "CreateOrganizationSpendingLockRequestSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsStatus), TypeInfoPropertyName = "GetModelsStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsSort), TypeInfoPropertyName = "GetModelsSort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.AnyOf<global::System.DateTime?, string>), TypeInfoPropertyName = "AnyOfDateTimeString2")]
@@ -133,6 +147,12 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationFocusReportBoundToTimeframe), TypeInfoPropertyName = "GetOrganizationFocusReportBoundToTimeframe2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationUsageTimeframe), TypeInfoPropertyName = "GetOrganizationUsageTimeframe2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationUsageBoundToTimeframe), TypeInfoPropertyName = "GetOrganizationUsageBoundToTimeframe2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsSubjectType), TypeInfoPropertyName = "ListSpendingAlertsSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksSubjectType), TypeInfoPropertyName = "ListSpendingLocksSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksIsActive), TypeInfoPropertyName = "ListSpendingLocksIsActive2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType), TypeInfoPropertyName = "ListOrganizationSpendingAlertsSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksSubjectType), TypeInfoPropertyName = "ListOrganizationSpendingLocksSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksIsActive), TypeInfoPropertyName = "ListOrganizationSpendingLocksIsActive2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.GetModelsResponseModel>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsResponseModel))]
@@ -495,6 +515,20 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListAssetCharactersResponse3))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListAssetCharactersResponse4))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListAssetCharactersResponse5))]
+    internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_8df3f0ff85c28fa0")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_4af0049b8319fe25")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>?), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_fc90b6f0c4769996")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_898695ff2bd5345d")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListAssetCharactersResponse6))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListAssetCharactersResponse7))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListAssetCharactersResponse8))]
@@ -515,20 +549,6 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateAssetCharacterResponse9))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateAssetCharacterResponse10))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateAssetCharacterResponse))]
-    internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_8df3f0ff85c28fa0")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_4af0049b8319fe25")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>?), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_fc90b6f0c4769996")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_898695ff2bd5345d")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateAssetCharacterResponseCharacter))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateAssetCharacterResponseCharacterType), TypeInfoPropertyName = "UpdateAssetCharacterResponseCharacterType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateAssetCharacterResponse2))]
@@ -1005,6 +1025,20 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessListRequestsByEndpointResponse4))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessListRequestsByEndpointResponse5))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessListRequestsByEndpointResponse6))]
+    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_8df3f0ff85c28fa0")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_4af0049b8319fe25")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>?), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_fc90b6f0c4769996")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_898695ff2bd5345d")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessListRequestsByEndpointResponse7))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessStopRunnerResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessStopRunnerResponse2))]
@@ -1025,20 +1059,6 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessGetUsageResponse2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessGetUsageResponseError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessGetUsageResponseErrorType), TypeInfoPropertyName = "ServerlessGetUsageResponseErrorType2")]
-    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_8df3f0ff85c28fa0")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_4af0049b8319fe25")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>?), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_fc90b6f0c4769996")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_898695ff2bd5345d")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessGetUsageResponse3))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessGetUsageResponse4))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessGetUsageResponse5))]
@@ -1168,6 +1188,177 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetMetaResponseError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetMetaResponseErrorType), TypeInfoPropertyName = "GetMetaResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetMetaResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.ListSpendingAlertsResponseAlert>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseAlert))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseAlertSubjectType), TypeInfoPropertyName = "ListSpendingAlertsResponseAlertSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseAlertPeriod), TypeInfoPropertyName = "ListSpendingAlertsResponseAlertPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseErrorType), TypeInfoPropertyName = "ListSpendingAlertsResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponseSubjectType), TypeInfoPropertyName = "CreateSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponsePeriod), TypeInfoPropertyName = "CreateSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponseErrorType), TypeInfoPropertyName = "CreateSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponseSubjectType), TypeInfoPropertyName = "GetSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponsePeriod), TypeInfoPropertyName = "GetSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponseErrorType), TypeInfoPropertyName = "GetSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponseSubjectType), TypeInfoPropertyName = "UpdateSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponsePeriod), TypeInfoPropertyName = "UpdateSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponseErrorType), TypeInfoPropertyName = "UpdateSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingAlertResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingAlertResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingAlertResponseErrorType), TypeInfoPropertyName = "DeleteSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.ListSpendingLocksResponseLock>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponseLock))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponseLockSubjectType), TypeInfoPropertyName = "ListSpendingLocksResponseLockSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponseErrorType), TypeInfoPropertyName = "ListSpendingLocksResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponseSubjectType), TypeInfoPropertyName = "CreateSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponseErrorType), TypeInfoPropertyName = "CreateSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponseSubjectType), TypeInfoPropertyName = "GetSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponseErrorType), TypeInfoPropertyName = "GetSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponseSubjectType), TypeInfoPropertyName = "UpdateSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponseErrorType), TypeInfoPropertyName = "UpdateSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingLockResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingLockResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingLockResponseErrorType), TypeInfoPropertyName = "DeleteSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.ListOrganizationSpendingAlertsResponseAlert>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlert))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertSubjectType), TypeInfoPropertyName = "ListOrganizationSpendingAlertsResponseAlertSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertPeriod), TypeInfoPropertyName = "ListOrganizationSpendingAlertsResponseAlertPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseErrorType), TypeInfoPropertyName = "ListOrganizationSpendingAlertsResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponseSubjectType), TypeInfoPropertyName = "CreateOrganizationSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponsePeriod), TypeInfoPropertyName = "CreateOrganizationSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponseErrorType), TypeInfoPropertyName = "CreateOrganizationSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponseSubjectType), TypeInfoPropertyName = "UpdateOrganizationSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponsePeriod), TypeInfoPropertyName = "UpdateOrganizationSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponseErrorType), TypeInfoPropertyName = "UpdateOrganizationSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingAlertResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingAlertResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingAlertResponseErrorType), TypeInfoPropertyName = "DeleteOrganizationSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.ListOrganizationSpendingLocksResponseLock>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponseLock))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponseLockSubjectType), TypeInfoPropertyName = "ListOrganizationSpendingLocksResponseLockSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponseErrorType), TypeInfoPropertyName = "ListOrganizationSpendingLocksResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponseSubjectType), TypeInfoPropertyName = "CreateOrganizationSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponseErrorType), TypeInfoPropertyName = "CreateOrganizationSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponseSubjectType), TypeInfoPropertyName = "UpdateOrganizationSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponseErrorType), TypeInfoPropertyName = "UpdateOrganizationSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse7))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponse8))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingLockResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingLockResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingLockResponseErrorType), TypeInfoPropertyName = "DeleteOrganizationSpendingLockResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.AnyOf<global::Fal.EstimatePricingRequestVariant1, global::Fal.EstimatePricingRequestVariant2, global::Fal.EstimatePricingRequestVariant3>?), TypeInfoPropertyName = "NullableAnyOfEstimatePricingRequestVariant1EstimatePricingRequestVariant2EstimatePricingRequestVariant32")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingRequestVariant2EstimateType?), TypeInfoPropertyName = "NullableEstimatePricingRequestVariant2EstimateType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
@@ -1185,6 +1376,12 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ServerlessLogsStreamRequestItemConditionType?), TypeInfoPropertyName = "NullableServerlessLogsStreamRequestItemConditionType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateApiKeyRequestPreset?), TypeInfoPropertyName = "NullableCreateApiKeyRequestPreset2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertRequestSubjectType?), TypeInfoPropertyName = "NullableCreateSpendingAlertRequestSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertRequestPeriod?), TypeInfoPropertyName = "NullableCreateSpendingAlertRequestPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockRequestSubjectType?), TypeInfoPropertyName = "NullableCreateSpendingLockRequestSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertRequestSubjectType?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingAlertRequestSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertRequestPeriod?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingAlertRequestPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockRequestSubjectType?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingLockRequestSubjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsStatus?), TypeInfoPropertyName = "NullableGetModelsStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsSort?), TypeInfoPropertyName = "NullableGetModelsSort2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.AnyOf<global::System.DateTime?, string>?), TypeInfoPropertyName = "NullableAnyOfDateTimeString2")]
@@ -1229,6 +1426,12 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationFocusReportBoundToTimeframe?), TypeInfoPropertyName = "NullableGetOrganizationFocusReportBoundToTimeframe2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationUsageTimeframe?), TypeInfoPropertyName = "NullableGetOrganizationUsageTimeframe2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationUsageBoundToTimeframe?), TypeInfoPropertyName = "NullableGetOrganizationUsageBoundToTimeframe2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsSubjectType?), TypeInfoPropertyName = "NullableListSpendingAlertsSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksSubjectType?), TypeInfoPropertyName = "NullableListSpendingLocksSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksIsActive?), TypeInfoPropertyName = "NullableListSpendingLocksIsActive2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType?), TypeInfoPropertyName = "NullableListOrganizationSpendingAlertsSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksSubjectType?), TypeInfoPropertyName = "NullableListOrganizationSpendingLocksSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksIsActive?), TypeInfoPropertyName = "NullableListOrganizationSpendingLocksIsActive2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsResponseModelMetadataStatus?), TypeInfoPropertyName = "NullableGetModelsResponseModelMetadataStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsResponseModelMetadataLicenseType?), TypeInfoPropertyName = "NullableGetModelsResponseModelMetadataLicenseType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetModelsResponseModelMetadataKind?), TypeInfoPropertyName = "NullableGetModelsResponseModelMetadataKind2")]
@@ -1338,6 +1541,20 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UnassignAssetTagResponseErrorType?), TypeInfoPropertyName = "NullableUnassignAssetTagResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetStorageFileAclResponseDefault?), TypeInfoPropertyName = "NullableGetStorageFileAclResponseDefault2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetStorageFileAclResponseRuleDecision?), TypeInfoPropertyName = "NullableGetStorageFileAclResponseRuleDecision2")]
+    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_8df3f0ff85c28fa0")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_4af0049b8319fe25")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>?), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_fc90b6f0c4769996")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.OneOf<global::Fal.GetAssetLineageResponseLineageNodeVariant1, global::Fal.GetAssetLineageResponseLineageNodeVariant2, global::Fal.GetAssetLineageResponseLineageNodeVariant3, global::Fal.GetAssetLineageResponseLineageNodeVariant4>>), TypeInfoPropertyName = "GetAssetLineageResponseLineageNodeVariant4_898695ff2bd5345d")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetStorageFileAclResponseErrorType?), TypeInfoPropertyName = "NullableGetStorageFileAclResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.SetStorageFileAclResponseDefault?), TypeInfoPropertyName = "NullableSetStorageFileAclResponseDefault2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.SetStorageFileAclResponseRuleDecision?), TypeInfoPropertyName = "NullableSetStorageFileAclResponseRuleDecision2")]
@@ -1403,6 +1620,45 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationUsageResponseSummaryItemProduct?), TypeInfoPropertyName = "NullableGetOrganizationUsageResponseSummaryItemProduct2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationUsageResponseErrorType?), TypeInfoPropertyName = "NullableGetOrganizationUsageResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetMetaResponseErrorType?), TypeInfoPropertyName = "NullableGetMetaResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseAlertSubjectType?), TypeInfoPropertyName = "NullableListSpendingAlertsResponseAlertSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseAlertPeriod?), TypeInfoPropertyName = "NullableListSpendingAlertsResponseAlertPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingAlertsResponseErrorType?), TypeInfoPropertyName = "NullableListSpendingAlertsResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponseSubjectType?), TypeInfoPropertyName = "NullableCreateSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponsePeriod?), TypeInfoPropertyName = "NullableCreateSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingAlertResponseErrorType?), TypeInfoPropertyName = "NullableCreateSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponseSubjectType?), TypeInfoPropertyName = "NullableGetSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponsePeriod?), TypeInfoPropertyName = "NullableGetSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingAlertResponseErrorType?), TypeInfoPropertyName = "NullableGetSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponseSubjectType?), TypeInfoPropertyName = "NullableUpdateSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponsePeriod?), TypeInfoPropertyName = "NullableUpdateSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingAlertResponseErrorType?), TypeInfoPropertyName = "NullableUpdateSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingAlertResponseErrorType?), TypeInfoPropertyName = "NullableDeleteSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponseLockSubjectType?), TypeInfoPropertyName = "NullableListSpendingLocksResponseLockSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListSpendingLocksResponseErrorType?), TypeInfoPropertyName = "NullableListSpendingLocksResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponseSubjectType?), TypeInfoPropertyName = "NullableCreateSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableCreateSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponseSubjectType?), TypeInfoPropertyName = "NullableGetSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableGetSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponseSubjectType?), TypeInfoPropertyName = "NullableUpdateSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableUpdateSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableDeleteSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertSubjectType?), TypeInfoPropertyName = "NullableListOrganizationSpendingAlertsResponseAlertSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertPeriod?), TypeInfoPropertyName = "NullableListOrganizationSpendingAlertsResponseAlertPeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsResponseErrorType?), TypeInfoPropertyName = "NullableListOrganizationSpendingAlertsResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponseSubjectType?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponsePeriod?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingAlertResponseErrorType?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponseSubjectType?), TypeInfoPropertyName = "NullableUpdateOrganizationSpendingAlertResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponsePeriod?), TypeInfoPropertyName = "NullableUpdateOrganizationSpendingAlertResponsePeriod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingAlertResponseErrorType?), TypeInfoPropertyName = "NullableUpdateOrganizationSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingAlertResponseErrorType?), TypeInfoPropertyName = "NullableDeleteOrganizationSpendingAlertResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponseLockSubjectType?), TypeInfoPropertyName = "NullableListOrganizationSpendingLocksResponseLockSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksResponseErrorType?), TypeInfoPropertyName = "NullableListOrganizationSpendingLocksResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponseSubjectType?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.CreateOrganizationSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableCreateOrganizationSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponseSubjectType?), TypeInfoPropertyName = "NullableUpdateOrganizationSpendingLockResponseSubjectType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.UpdateOrganizationSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableUpdateOrganizationSpendingLockResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableDeleteOrganizationSpendingLockResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.EstimatePricingRequestVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.SetStorageFileAclRequestRule>))]
@@ -1480,7 +1736,11 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.GetOrganizationUsageResponseTimeSerie>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.GetOrganizationUsageResponseTimeSerieResult>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.GetOrganizationUsageResponseSummaryItem>))]
-    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.ListSpendingAlertsResponseAlert>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.ListSpendingLocksResponseLock>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.ListOrganizationSpendingAlertsResponseAlert>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.ListOrganizationSpendingLocksResponseLock>))]
+    internal sealed partial class SourceGenerationContextChunk3 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
     /// <summary>
@@ -1665,6 +1925,30 @@ namespace Fal
 
                     || typeToConvert == typeof(global::Fal.CreateApiKeyRequestPreset?)
 
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestPeriod)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestPeriod?)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingLockRequestSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingLockRequestSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestPeriod)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestPeriod?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockRequestSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockRequestSubjectType?)
+
                     || typeToConvert == typeof(global::Fal.GetModelsStatus)
 
                     || typeToConvert == typeof(global::Fal.GetModelsStatus?)
@@ -1828,6 +2112,30 @@ namespace Fal
                     || typeToConvert == typeof(global::Fal.GetOrganizationUsageBoundToTimeframe)
 
                     || typeToConvert == typeof(global::Fal.GetOrganizationUsageBoundToTimeframe?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksIsActive)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksIsActive?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksIsActive)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksIsActive?)
 
                     || typeToConvert == typeof(global::Fal.GetModelsResponseModelMetadataStatus)
 
@@ -2483,7 +2791,163 @@ namespace Fal
 
                     || typeToConvert == typeof(global::Fal.GetMetaResponseErrorType)
 
-                    || typeToConvert == typeof(global::Fal.GetMetaResponseErrorType?);
+                    || typeToConvert == typeof(global::Fal.GetMetaResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertPeriod)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertPeriod?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertResponsePeriod)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertResponsePeriod?)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingAlertResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingAlertResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingAlertResponsePeriod)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingAlertResponsePeriod?)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingAlertResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingAlertResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponsePeriod)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponsePeriod?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.DeleteSpendingAlertResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.DeleteSpendingAlertResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksResponseLockSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksResponseLockSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.ListSpendingLocksResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingLockResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingLockResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingLockResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.CreateSpendingLockResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingLockResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingLockResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingLockResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.GetSpendingLockResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.DeleteSpendingLockResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.DeleteSpendingLockResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertPeriod)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertPeriod?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponsePeriod)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponsePeriod?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponsePeriod)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponsePeriod?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingAlertResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingAlertResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseLockSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseLockSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseSubjectType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseSubjectType?)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseErrorType?)
+
+                    || typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingLockResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingLockResponseErrorType?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -2598,6 +3062,66 @@ namespace Fal
                 if (typeToConvert == typeof(global::Fal.CreateApiKeyRequestPreset?))
                 {
                     return new global::Fal.JsonConverters.CreateApiKeyRequestPresetNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertRequestSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertRequestSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestPeriod))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertRequestPeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertRequestPeriod?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertRequestPeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingLockRequestSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingLockRequestSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingLockRequestSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingLockRequestSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertRequestSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertRequestSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestPeriod))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertRequestPeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertRequestPeriod?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertRequestPeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockRequestSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingLockRequestSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockRequestSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingLockRequestSubjectTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Fal.GetModelsStatus))
@@ -3008,6 +3532,66 @@ namespace Fal
                 if (typeToConvert == typeof(global::Fal.GetOrganizationUsageBoundToTimeframe?))
                 {
                     return new global::Fal.JsonConverters.GetOrganizationUsageBoundToTimeframeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksIsActive))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksIsActiveJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksIsActive?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksIsActiveNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksIsActive))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksIsActiveJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksIsActive?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksIsActiveNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Fal.GetModelsResponseModelMetadataStatus))
@@ -4649,6 +5233,396 @@ namespace Fal
                 {
                     return new global::Fal.JsonConverters.GetMetaResponseErrorTypeNullableJsonConverter();
                 }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsResponseAlertSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsResponseAlertSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertPeriod))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsResponseAlertPeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseAlertPeriod?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsResponseAlertPeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingAlertsResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingAlertsResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertResponsePeriod))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertResponsePeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertResponsePeriod?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertResponsePeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingAlertResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingAlertResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingAlertResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingAlertResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingAlertResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingAlertResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingAlertResponsePeriod))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingAlertResponsePeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingAlertResponsePeriod?))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingAlertResponsePeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingAlertResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingAlertResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingAlertResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingAlertResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingAlertResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingAlertResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponsePeriod))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingAlertResponsePeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponsePeriod?))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingAlertResponsePeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingAlertResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingAlertResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingAlertResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteSpendingAlertResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.DeleteSpendingAlertResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteSpendingAlertResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.DeleteSpendingAlertResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksResponseLockSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksResponseLockSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksResponseLockSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksResponseLockSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListSpendingLocksResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.ListSpendingLocksResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingLockResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingLockResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingLockResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingLockResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingLockResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingLockResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateSpendingLockResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.CreateSpendingLockResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingLockResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingLockResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingLockResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingLockResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingLockResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingLockResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.GetSpendingLockResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.GetSpendingLockResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingLockResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingLockResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingLockResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateSpendingLockResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateSpendingLockResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteSpendingLockResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.DeleteSpendingLockResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteSpendingLockResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.DeleteSpendingLockResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsResponseAlertSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsResponseAlertSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertPeriod))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsResponseAlertPeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseAlertPeriod?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsResponseAlertPeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingAlertsResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingAlertsResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponsePeriod))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertResponsePeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponsePeriod?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertResponsePeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingAlertResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingAlertResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingAlertResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingAlertResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponsePeriod))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingAlertResponsePeriodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponsePeriod?))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingAlertResponsePeriodNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingAlertResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingAlertResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingAlertResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingAlertResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.DeleteOrganizationSpendingAlertResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingAlertResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.DeleteOrganizationSpendingAlertResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseLockSubjectType))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksResponseLockSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseLockSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksResponseLockSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationSpendingLocksResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingLockResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingLockResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingLockResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.CreateOrganizationSpendingLockResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.CreateOrganizationSpendingLockResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseSubjectType))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingLockResponseSubjectTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseSubjectType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingLockResponseSubjectTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingLockResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.UpdateOrganizationSpendingLockResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.UpdateOrganizationSpendingLockResponseErrorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingLockResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.DeleteOrganizationSpendingLockResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.DeleteOrganizationSpendingLockResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.DeleteOrganizationSpendingLockResponseErrorTypeNullableJsonConverter();
+                }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }
         }
@@ -4656,7 +5630,7 @@ namespace Fal
         private sealed class LazyChunkResolver : global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver
         {
             private readonly object _gate = new();
-            private readonly global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[] _resolvers = new global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[3];
+            private readonly global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[] _resolvers = new global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver?[4];
 
             public global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? GetTypeInfo(
                 global::System.Type type,
@@ -4697,6 +5671,8 @@ namespace Fal
                     1 => new SourceGenerationContextChunk1(new global::System.Text.Json.JsonSerializerOptions()),
 
                     2 => new SourceGenerationContextChunk2(new global::System.Text.Json.JsonSerializerOptions()),
+
+                    3 => new SourceGenerationContextChunk3(new global::System.Text.Json.JsonSerializerOptions()),
                     _ => throw new global::System.ArgumentOutOfRangeException(nameof(index)),
                 };
             }
