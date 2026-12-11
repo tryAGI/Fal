@@ -6,7 +6,7 @@
 namespace Fal
 {
     /// <summary>
-    /// Request-based estimate: what each request would cost if it succeeds, before percentage discounts. Advisory, not a price lock; estimating is never billed.
+    /// Request-based estimate: what each request would cost if it succeeds, at list price (cost_subtotal) and after discounts (cost_total). Advisory, not a price lock; estimating is never billed.
     /// </summary>
     public sealed partial class EstimatePricingResponseVariant1
     {
@@ -53,6 +53,26 @@ namespace Fal
         public string? RatedAmount { get; set; }
 
         /// <summary>
+        /// The items' discounts summed, in USD as a decimal string with 9 places. Negative when the account's prices are above list. Null when any item's is.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cost_discount")]
+        public string? CostDiscount { get; set; }
+
+        /// <summary>
+        /// The items' sum; null when any item's is, in USD as a decimal string with 9 places, after the discount the response's pricing gives. Null when the discount is unknown.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cost_total")]
+        public string? CostTotal { get; set; }
+
+        /// <summary>
+        /// Whose prices cost_total uses. public: what every account is billed, list price or a promotion for everyone. account: your account's own prices and discounts, asked for with expand=account_pricing.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("pricing")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Fal.JsonConverters.EstimatePricingResponseVariant1PricingJsonConverter))]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::Fal.EstimatePricingResponseVariant1Pricing Pricing { get; set; }
+
+        /// <summary>
         /// In request order.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("items")]
@@ -77,6 +97,9 @@ namespace Fal
         /// <param name="confidence">
         /// exact: decided by the input. approximate: a successful run may bill a different amount. unavailable: can't be known before the run.
         /// </param>
+        /// <param name="pricing">
+        /// Whose prices cost_total uses. public: what every account is billed, list price or a promotion for everyone. account: your account's own prices and discounts, asked for with expand=account_pricing.
+        /// </param>
         /// <param name="items">
         /// In request order.
         /// </param>
@@ -86,6 +109,12 @@ namespace Fal
         /// <param name="costSubtotal">
         /// The items' sum; null when any item is unavailable, in USD as a decimal string with 9 places, at list price before any discount.
         /// </param>
+        /// <param name="costDiscount">
+        /// The items' discounts summed, in USD as a decimal string with 9 places. Negative when the account's prices are above list. Null when any item's is.
+        /// </param>
+        /// <param name="costTotal">
+        /// The items' sum; null when any item's is, in USD as a decimal string with 9 places, after the discount the response's pricing gives. Null when the discount is unknown.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -93,15 +122,21 @@ namespace Fal
             string estimatedAt,
             global::Fal.EstimatePricingResponseVariant1Status status,
             global::Fal.EstimatePricingResponseVariant1Confidence confidence,
+            global::Fal.EstimatePricingResponseVariant1Pricing pricing,
             global::System.Collections.Generic.IList<global::Fal.EstimatePricingResponseVariant1Item> items,
             string? currency,
-            string? costSubtotal)
+            string? costSubtotal,
+            string? costDiscount,
+            string? costTotal)
         {
             this.Currency = currency;
             this.EstimatedAt = estimatedAt ?? throw new global::System.ArgumentNullException(nameof(estimatedAt));
             this.Status = status;
             this.Confidence = confidence;
             this.CostSubtotal = costSubtotal;
+            this.CostDiscount = costDiscount;
+            this.CostTotal = costTotal;
+            this.Pricing = pricing;
             this.Items = items ?? throw new global::System.ArgumentNullException(nameof(items));
         }
 

@@ -47,7 +47,7 @@ namespace Fal
         public required global::Fal.EstimatePricingResponseVariant1ItemStatus Status { get; set; }
 
         /// <summary>
-        /// What couldn't be estimated, for a partial item.
+        /// What couldn't be estimated.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -60,7 +60,7 @@ namespace Fal
         public global::Fal.EstimatePricingResponseVariant1ItemError? Error { get; set; }
 
         /// <summary>
-        /// The request's price, in USD as a decimal string with 9 places, at list price before any discount.
+        /// The item's price (per_request.cost_subtotal × count), in USD as a decimal string with 9 places, at list price before any discount.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("cost_subtotal")]
         public string? CostSubtotal { get; set; }
@@ -71,6 +71,24 @@ namespace Fal
         [global::System.Text.Json.Serialization.JsonPropertyName("rated_amount")]
         [global::System.Obsolete("This property marked as deprecated.")]
         public string? RatedAmount { get; set; }
+
+        /// <summary>
+        /// The discount off cost_subtotal at the response's pricing, as a percentage decimal string ("20" is 20% off). Negative when the account's price is above list. Null when the item is unavailable or the discount is unknown.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("percent_discount")]
+        public string? PercentDiscount { get; set; }
+
+        /// <summary>
+        /// cost_subtotal - cost_total, in USD as a decimal string with 9 places. Negative when the account's price is above list. Null when cost_total is.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cost_discount")]
+        public string? CostDiscount { get; set; }
+
+        /// <summary>
+        /// The item's price, in USD as a decimal string with 9 places, after the discount the response's pricing gives. Null when the discount is unknown.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cost_total")]
+        public string? CostTotal { get; set; }
 
         /// <summary>
         /// One request's price; null when status is unavailable.
@@ -109,13 +127,22 @@ namespace Fal
         /// complete: fully priced. partial: something can't be estimated, see warnings. unavailable: no quote, see error.
         /// </param>
         /// <param name="warnings">
-        /// What couldn't be estimated, for a partial item.
+        /// What couldn't be estimated.
         /// </param>
         /// <param name="error">
         /// Why the item has no quote; null unless status is unavailable.
         /// </param>
         /// <param name="costSubtotal">
-        /// The request's price, in USD as a decimal string with 9 places, at list price before any discount.
+        /// The item's price (per_request.cost_subtotal × count), in USD as a decimal string with 9 places, at list price before any discount.
+        /// </param>
+        /// <param name="percentDiscount">
+        /// The discount off cost_subtotal at the response's pricing, as a percentage decimal string ("20" is 20% off). Negative when the account's price is above list. Null when the item is unavailable or the discount is unknown.
+        /// </param>
+        /// <param name="costDiscount">
+        /// cost_subtotal - cost_total, in USD as a decimal string with 9 places. Negative when the account's price is above list. Null when cost_total is.
+        /// </param>
+        /// <param name="costTotal">
+        /// The item's price, in USD as a decimal string with 9 places, after the discount the response's pricing gives. Null when the discount is unknown.
         /// </param>
         /// <param name="perRequest">
         /// One request's price; null when status is unavailable.
@@ -135,6 +162,9 @@ namespace Fal
             global::System.Collections.Generic.IList<global::Fal.EstimatePricingResponseVariant1ItemWarning> warnings,
             global::Fal.EstimatePricingResponseVariant1ItemError? error,
             string? costSubtotal,
+            string? percentDiscount,
+            string? costDiscount,
+            string? costTotal,
             global::Fal.EstimatePricingResponseVariant1ItemPerRequest? perRequest,
             string? pricedAs)
         {
@@ -146,6 +176,9 @@ namespace Fal
             this.Warnings = warnings ?? throw new global::System.ArgumentNullException(nameof(warnings));
             this.Error = error;
             this.CostSubtotal = costSubtotal;
+            this.PercentDiscount = percentDiscount;
+            this.CostDiscount = costDiscount;
+            this.CostTotal = costTotal;
             this.PerRequest = perRequest;
             this.PricedAs = pricedAs;
         }

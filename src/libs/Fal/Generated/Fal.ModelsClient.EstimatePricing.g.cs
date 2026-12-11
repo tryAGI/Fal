@@ -29,10 +29,12 @@ namespace Fal
             };
         partial void PrepareEstimatePricingArguments(
             global::System.Net.Http.HttpClient httpClient,
+            ref global::Fal.AnyOf<string, global::System.Collections.Generic.IList<string>>? expand,
             global::Fal.AnyOf<global::Fal.EstimatePricingRequestVariant1, global::Fal.EstimatePricingRequestVariant2, global::Fal.EstimatePricingRequestVariant3> request);
         partial void PrepareEstimatePricingRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            global::Fal.AnyOf<string, global::System.Collections.Generic.IList<string>>? expand,
             global::Fal.AnyOf<global::Fal.EstimatePricingRequestVariant1, global::Fal.EstimatePricingRequestVariant2, global::Fal.EstimatePricingRequestVariant3> request);
         partial void ProcessEstimatePricingResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -49,15 +51,26 @@ namespace Fal
         /// **Request-based estimates** (`items`): send each request's endpoint and<br/>
         /// input, and get back what it would cost if it succeeds. Each endpoint's own<br/>
         /// estimate reads the input to predict what the request uses (images, seconds,<br/>
-        /// characters, ...), and the same pricing that bills the request prices it.<br/>
-        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price before<br/>
-        /// any discount; your account's discount is applied at billing. An estimate is advisory, not a price<br/>
-        /// lock, and estimating is never billed.<br/>
+        /// characters, ...), and the endpoint's current price list prices it. Only<br/>
+        /// account pricing (below) matches what your account is billed, and even then an<br/>
+        /// estimate can differ slightly from the billed amount.<br/>
+        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price<br/>
+        /// before any discount; `cost_total` is the price after the discount the<br/>
+        /// response's `pricing` gives, and `cost_discount` is the difference. An<br/>
+        /// estimate is advisory, not a price lock, and estimating is never billed.<br/>
+        /// **Public or account pricing:** by default `cost_total` uses public prices<br/>
+        /// (`pricing: "public"`): list price, or a promotion every account gets. Pass<br/>
+        /// `expand=account_pricing` to price it at your account's own prices and<br/>
+        /// discounts (`pricing: "account"`): custom prices, subscription and plan<br/>
+        /// discounts. That needs an API key with the `billing:usage:read` permission;<br/>
+        /// without it the call returns 403. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
+        /// item's `cost_total` is null with a `discount_unavailable` warning, and<br/>
+        /// `cost_subtotal` still holds the list price.<br/>
         /// - Up to 20 items per call, one request each<br/>
         /// - Items are priced on their own: one that can't be priced reports why in its<br/>
         ///   `error` and never fails the others<br/>
-        /// - `status` is `partial` when something can't be predicted from the input<br/>
-        ///   (see `warnings`); `cost_subtotal` then sums only what can<br/>
+        /// - `status` is `partial` when a quantity can't be predicted from the input<br/>
+        ///   (`quantity_unavailable` in `warnings`); `cost_subtotal` then sums only what can<br/>
         /// - Endpoints without request-based pricing yet return `not_supported`<br/>
         /// **Deprecated:** `estimate_type` with `historical_api_price` (calls ×<br/>
         /// historical cost per call) or `unit_price` (units × one unit price). They keep<br/>
@@ -67,6 +80,10 @@ namespace Fal
         ///     <br/>
         /// **Required permissions:** none. Any authenticated caller can use this API.
         /// </summary>
+        /// <param name="expand">
+        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices. Needs the billing:usage:read permission.<br/>
+        /// Example: account_pricing
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -74,12 +91,14 @@ namespace Fal
         public async global::System.Threading.Tasks.Task<global::Fal.AnyOf<global::Fal.EstimatePricingResponseVariant1, global::Fal.EstimatePricingResponseVariant2>> EstimatePricingAsync(
 
             global::Fal.AnyOf<global::Fal.EstimatePricingRequestVariant1, global::Fal.EstimatePricingRequestVariant2, global::Fal.EstimatePricingRequestVariant3> request,
+            global::Fal.AnyOf<string, global::System.Collections.Generic.IList<string>>? expand = default,
             global::Fal.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await EstimatePricingAsResponseAsync(
 
                 request: request,
+                expand: expand,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -92,15 +111,26 @@ namespace Fal
         /// **Request-based estimates** (`items`): send each request's endpoint and<br/>
         /// input, and get back what it would cost if it succeeds. Each endpoint's own<br/>
         /// estimate reads the input to predict what the request uses (images, seconds,<br/>
-        /// characters, ...), and the same pricing that bills the request prices it.<br/>
-        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price before<br/>
-        /// any discount; your account's discount is applied at billing. An estimate is advisory, not a price<br/>
-        /// lock, and estimating is never billed.<br/>
+        /// characters, ...), and the endpoint's current price list prices it. Only<br/>
+        /// account pricing (below) matches what your account is billed, and even then an<br/>
+        /// estimate can differ slightly from the billed amount.<br/>
+        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price<br/>
+        /// before any discount; `cost_total` is the price after the discount the<br/>
+        /// response's `pricing` gives, and `cost_discount` is the difference. An<br/>
+        /// estimate is advisory, not a price lock, and estimating is never billed.<br/>
+        /// **Public or account pricing:** by default `cost_total` uses public prices<br/>
+        /// (`pricing: "public"`): list price, or a promotion every account gets. Pass<br/>
+        /// `expand=account_pricing` to price it at your account's own prices and<br/>
+        /// discounts (`pricing: "account"`): custom prices, subscription and plan<br/>
+        /// discounts. That needs an API key with the `billing:usage:read` permission;<br/>
+        /// without it the call returns 403. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
+        /// item's `cost_total` is null with a `discount_unavailable` warning, and<br/>
+        /// `cost_subtotal` still holds the list price.<br/>
         /// - Up to 20 items per call, one request each<br/>
         /// - Items are priced on their own: one that can't be priced reports why in its<br/>
         ///   `error` and never fails the others<br/>
-        /// - `status` is `partial` when something can't be predicted from the input<br/>
-        ///   (see `warnings`); `cost_subtotal` then sums only what can<br/>
+        /// - `status` is `partial` when a quantity can't be predicted from the input<br/>
+        ///   (`quantity_unavailable` in `warnings`); `cost_subtotal` then sums only what can<br/>
         /// - Endpoints without request-based pricing yet return `not_supported`<br/>
         /// **Deprecated:** `estimate_type` with `historical_api_price` (calls ×<br/>
         /// historical cost per call) or `unit_price` (units × one unit price). They keep<br/>
@@ -110,6 +140,10 @@ namespace Fal
         ///     <br/>
         /// **Required permissions:** none. Any authenticated caller can use this API.
         /// </summary>
+        /// <param name="expand">
+        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices. Needs the billing:usage:read permission.<br/>
+        /// Example: account_pricing
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -117,6 +151,7 @@ namespace Fal
         public async global::System.Threading.Tasks.Task<global::Fal.AutoSDKHttpResponse<global::Fal.AnyOf<global::Fal.EstimatePricingResponseVariant1, global::Fal.EstimatePricingResponseVariant2>>> EstimatePricingAsResponseAsync(
 
             global::Fal.AnyOf<global::Fal.EstimatePricingRequestVariant1, global::Fal.EstimatePricingRequestVariant2, global::Fal.EstimatePricingRequestVariant3> request,
+            global::Fal.AnyOf<string, global::System.Collections.Generic.IList<string>>? expand = default,
             global::Fal.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -124,6 +159,7 @@ namespace Fal
                 client: HttpClient);
             PrepareEstimatePricingArguments(
                 httpClient: HttpClient,
+                expand: ref expand,
                 request: request);
 
 
@@ -152,6 +188,12 @@ namespace Fal
                             var __pathBuilder = new global::Fal.PathBuilder(
                                 path: "/models/pricing/estimate",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("expand", expand?.Match(
+                static x => (global::System.Collections.Generic.IEnumerable<string?>)new string?[] { x },
+                static x => (global::System.Collections.Generic.IEnumerable<string?>)global::System.Linq.Enumerable.Select(x, static item => item),
+                validate: false), delimiter: ",", explode: true)
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Fal.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -198,6 +240,7 @@ namespace Fal
                 PrepareEstimatePricingRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
+                    expand: expand,
                     request: request);
 
                 return __httpRequest;
@@ -451,24 +494,61 @@ namespace Fal
                                         h => h.Key,
                                         h => h.Value));
                             }
+                            // Access denied
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::Fal.EstimatePricingResponse4? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse4.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::Fal.ApiException<global::Fal.EstimatePricingResponse4>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Resource not found
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;
                                 global::System.Exception? __exception_404 = null;
-                                global::Fal.EstimatePricingResponse4? __value_404 = null;
+                                global::Fal.EstimatePricingResponse5? __value_404 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse4.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse5.FromJson(__content_404, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse4.FromJson(__content_404, JsonSerializerContext);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse5.FromJson(__content_404, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -477,7 +557,7 @@ namespace Fal
                                 }
 
 
-                                throw global::Fal.ApiException<global::Fal.EstimatePricingResponse4>.Create(
+                                throw global::Fal.ApiException<global::Fal.EstimatePricingResponse5>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_404,
@@ -493,19 +573,19 @@ namespace Fal
                             {
                                 string? __content_429 = null;
                                 global::System.Exception? __exception_429 = null;
-                                global::Fal.EstimatePricingResponse5? __value_429 = null;
+                                global::Fal.EstimatePricingResponse6? __value_429 = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse5.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse6.FromJson(__content_429, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_429 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse5.FromJson(__content_429, JsonSerializerContext);
+                                        __value_429 = __content_429 is not { Length: > 0 } ? null : global::Fal.EstimatePricingResponse6.FromJson(__content_429, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -514,7 +594,7 @@ namespace Fal
                                 }
 
 
-                                throw global::Fal.ApiException<global::Fal.EstimatePricingResponse5>.Create(
+                                throw global::Fal.ApiException<global::Fal.EstimatePricingResponse6>.Create(
                                     statusCode: __response.StatusCode,
                                     message: __content_429 is { Length: > 0 } ? __content_429 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_429,
@@ -627,15 +707,26 @@ namespace Fal
         /// **Request-based estimates** (`items`): send each request's endpoint and<br/>
         /// input, and get back what it would cost if it succeeds. Each endpoint's own<br/>
         /// estimate reads the input to predict what the request uses (images, seconds,<br/>
-        /// characters, ...), and the same pricing that bills the request prices it.<br/>
-        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price before<br/>
-        /// any discount; your account's discount is applied at billing. An estimate is advisory, not a price<br/>
-        /// lock, and estimating is never billed.<br/>
+        /// characters, ...), and the endpoint's current price list prices it. Only<br/>
+        /// account pricing (below) matches what your account is billed, and even then an<br/>
+        /// estimate can differ slightly from the billed amount.<br/>
+        /// Amounts are decimal strings in USD. `cost_subtotal` is the list price<br/>
+        /// before any discount; `cost_total` is the price after the discount the<br/>
+        /// response's `pricing` gives, and `cost_discount` is the difference. An<br/>
+        /// estimate is advisory, not a price lock, and estimating is never billed.<br/>
+        /// **Public or account pricing:** by default `cost_total` uses public prices<br/>
+        /// (`pricing: "public"`): list price, or a promotion every account gets. Pass<br/>
+        /// `expand=account_pricing` to price it at your account's own prices and<br/>
+        /// discounts (`pricing: "account"`): custom prices, subscription and plan<br/>
+        /// discounts. That needs an API key with the `billing:usage:read` permission;<br/>
+        /// without it the call returns 403. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
+        /// item's `cost_total` is null with a `discount_unavailable` warning, and<br/>
+        /// `cost_subtotal` still holds the list price.<br/>
         /// - Up to 20 items per call, one request each<br/>
         /// - Items are priced on their own: one that can't be priced reports why in its<br/>
         ///   `error` and never fails the others<br/>
-        /// - `status` is `partial` when something can't be predicted from the input<br/>
-        ///   (see `warnings`); `cost_subtotal` then sums only what can<br/>
+        /// - `status` is `partial` when a quantity can't be predicted from the input<br/>
+        ///   (`quantity_unavailable` in `warnings`); `cost_subtotal` then sums only what can<br/>
         /// - Endpoints without request-based pricing yet return `not_supported`<br/>
         /// **Deprecated:** `estimate_type` with `historical_api_price` (calls ×<br/>
         /// historical cost per call) or `unit_price` (units × one unit price). They keep<br/>
@@ -645,10 +736,15 @@ namespace Fal
         ///     <br/>
         /// **Required permissions:** none. Any authenticated caller can use this API.
         /// </summary>
+        /// <param name="expand">
+        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices. Needs the billing:usage:read permission.<br/>
+        /// Example: account_pricing
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
         public async global::System.Threading.Tasks.Task<global::Fal.AnyOf<global::Fal.EstimatePricingResponseVariant1, global::Fal.EstimatePricingResponseVariant2>> EstimatePricingAsync(
+            global::Fal.AnyOf<string, global::System.Collections.Generic.IList<string>>? expand = default,
             global::Fal.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -657,6 +753,7 @@ namespace Fal
             };
 
             return await EstimatePricingAsync(
+                expand: expand,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

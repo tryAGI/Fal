@@ -85,6 +85,7 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1Status), TypeInfoPropertyName = "EstimatePricingResponseVariant1Status2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1Confidence), TypeInfoPropertyName = "EstimatePricingResponseVariant1Confidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1Pricing), TypeInfoPropertyName = "EstimatePricingResponseVariant1Pricing2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.EstimatePricingResponseVariant1Item>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1Item))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1ItemStatus), TypeInfoPropertyName = "EstimatePricingResponseVariant1ItemStatus2")]
@@ -116,6 +117,7 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponse3))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponse4))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponse6))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetUsageResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.GetUsageResponseTimeSerie>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetUsageResponseTimeSerie))]
@@ -223,6 +225,7 @@ namespace Fal
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1Status?), TypeInfoPropertyName = "NullableEstimatePricingResponseVariant1Status2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1Confidence?), TypeInfoPropertyName = "NullableEstimatePricingResponseVariant1Confidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1Pricing?), TypeInfoPropertyName = "NullableEstimatePricingResponseVariant1Pricing2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1ItemStatus?), TypeInfoPropertyName = "NullableEstimatePricingResponseVariant1ItemStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.EstimatePricingResponseVariant1ItemErrorType?), TypeInfoPropertyName = "NullableEstimatePricingResponseVariant1ItemErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.AnyOf<string, double?>?), TypeInfoPropertyName = "NullableAnyOfStringDouble2")]
@@ -308,6 +311,7 @@ namespace Fal
         public static void AddConverters(global::System.Text.Json.JsonSerializerOptions options)
         {
             options.Converters.Add(new global::Fal.JsonConverters.AnyOfJsonConverter<global::Fal.EstimatePricingRequestVariant1, global::Fal.EstimatePricingRequestVariant2, global::Fal.EstimatePricingRequestVariant3>());
+            options.Converters.Add(new global::Fal.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::Fal.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::Fal.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::Fal.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
@@ -492,6 +496,10 @@ namespace Fal
                     || typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1Confidence)
 
                     || typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1Confidence?)
+
+                    || typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1Pricing)
+
+                    || typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1Pricing?)
 
                     || typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1ItemStatus)
 
@@ -758,6 +766,16 @@ namespace Fal
                 if (typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1Confidence?))
                 {
                     return new global::Fal.JsonConverters.EstimatePricingResponseVariant1ConfidenceNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1Pricing))
+                {
+                    return new global::Fal.JsonConverters.EstimatePricingResponseVariant1PricingJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1Pricing?))
+                {
+                    return new global::Fal.JsonConverters.EstimatePricingResponseVariant1PricingNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Fal.EstimatePricingResponseVariant1ItemStatus))

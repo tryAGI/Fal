@@ -9,7 +9,7 @@ namespace Fal
     public sealed partial class EstimatePricingResponseVariant1ItemWarning
     {
         /// <summary>
-        /// Machine-readable warning type.
+        /// Machine-readable warning type; new types can be added. quantity_unavailable: a quantity can't be predicted from the input, so cost_subtotal sums only what can. discount_unavailable: the price is known but the discount isn't, so cost_discount and cost_total are null.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -32,7 +32,7 @@ namespace Fal
         /// Initializes a new instance of the <see cref="EstimatePricingResponseVariant1ItemWarning" /> class.
         /// </summary>
         /// <param name="type">
-        /// Machine-readable warning type.
+        /// Machine-readable warning type; new types can be added. quantity_unavailable: a quantity can't be predicted from the input, so cost_subtotal sums only what can. discount_unavailable: the price is known but the discount isn't, so cost_discount and cost_total are null.
         /// </param>
         /// <param name="message">
         /// What the warning means.
