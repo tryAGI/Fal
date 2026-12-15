@@ -29,11 +29,12 @@ namespace Fal
         /// **Required permissions:** `models:requests:read`. Key presets that include them: `API`, `SERVERLESS`, `READONLY`, `FULL`. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).
         /// </summary>
         /// <param name="limit">
-        /// Maximum number of items to return. Actual maximum depends on query type and expansion parameters.<br/>
-        /// Example: 50
+        /// Number of items to return per page (max 100)<br/>
+        /// Default Value: 50<br/>
+        /// Example: 20
         /// </param>
         /// <param name="cursor">
-        /// Pagination cursor from previous response. Encodes the page number.<br/>
+        /// Pagination cursor encoding the page number<br/>
         /// Example: Mg==
         /// </param>
         /// <param name="query">
@@ -107,11 +108,12 @@ namespace Fal
         /// **Required permissions:** `models:requests:read`. Key presets that include them: `API`, `SERVERLESS`, `READONLY`, `FULL`. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).
         /// </summary>
         /// <param name="limit">
-        /// Maximum number of items to return. Actual maximum depends on query type and expansion parameters.<br/>
-        /// Example: 50
+        /// Number of items to return per page (max 100)<br/>
+        /// Default Value: 50<br/>
+        /// Example: 20
         /// </param>
         /// <param name="cursor">
-        /// Pagination cursor from previous response. Encodes the page number.<br/>
+        /// Pagination cursor encoding the page number<br/>
         /// Example: Mg==
         /// </param>
         /// <param name="query">
