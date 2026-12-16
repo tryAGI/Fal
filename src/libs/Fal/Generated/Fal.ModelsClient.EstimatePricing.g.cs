@@ -62,8 +62,8 @@ namespace Fal
         /// (`pricing: "public"`): list price, or a promotion every account gets. Pass<br/>
         /// `expand=account_pricing` to price it at your account's own prices and<br/>
         /// discounts (`pricing: "account"`): custom prices, subscription and plan<br/>
-        /// discounts. That needs an API key with the `billing:usage:read` permission;<br/>
-        /// without it the call returns 403. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
+        /// discounts. Any key that can call this API can ask for its own account's<br/>
+        /// prices. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
         /// item's `cost_total` is null with a `discount_unavailable` warning, and<br/>
         /// `cost_subtotal` still holds the list price.<br/>
         /// - Up to 20 items per call, one request each<br/>
@@ -81,7 +81,7 @@ namespace Fal
         /// **Required permissions:** none. Any authenticated caller can use this API.
         /// </summary>
         /// <param name="expand">
-        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices. Needs the billing:usage:read permission.<br/>
+        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices.<br/>
         /// Example: account_pricing
         /// </param>
         /// <param name="request"></param>
@@ -122,8 +122,8 @@ namespace Fal
         /// (`pricing: "public"`): list price, or a promotion every account gets. Pass<br/>
         /// `expand=account_pricing` to price it at your account's own prices and<br/>
         /// discounts (`pricing: "account"`): custom prices, subscription and plan<br/>
-        /// discounts. That needs an API key with the `billing:usage:read` permission;<br/>
-        /// without it the call returns 403. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
+        /// discounts. Any key that can call this API can ask for its own account's<br/>
+        /// prices. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
         /// item's `cost_total` is null with a `discount_unavailable` warning, and<br/>
         /// `cost_subtotal` still holds the list price.<br/>
         /// - Up to 20 items per call, one request each<br/>
@@ -141,7 +141,7 @@ namespace Fal
         /// **Required permissions:** none. Any authenticated caller can use this API.
         /// </summary>
         /// <param name="expand">
-        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices. Needs the billing:usage:read permission.<br/>
+        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices.<br/>
         /// Example: account_pricing
         /// </param>
         /// <param name="request"></param>
@@ -718,8 +718,8 @@ namespace Fal
         /// (`pricing: "public"`): list price, or a promotion every account gets. Pass<br/>
         /// `expand=account_pricing` to price it at your account's own prices and<br/>
         /// discounts (`pricing: "account"`): custom prices, subscription and plan<br/>
-        /// discounts. That needs an API key with the `billing:usage:read` permission;<br/>
-        /// without it the call returns 403. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
+        /// discounts. Any key that can call this API can ask for its own account's<br/>
+        /// prices. `expand` applies only to `items`. When a discount can't be worked out, the<br/>
         /// item's `cost_total` is null with a `discount_unavailable` warning, and<br/>
         /// `cost_subtotal` still holds the list price.<br/>
         /// - Up to 20 items per call, one request each<br/>
@@ -737,7 +737,7 @@ namespace Fal
         /// **Required permissions:** none. Any authenticated caller can use this API.
         /// </summary>
         /// <param name="expand">
-        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices. Needs the billing:usage:read permission.<br/>
+        /// account_pricing: price cost_total at your account's own prices and discounts (custom prices, subscription and plan discounts) instead of public prices.<br/>
         /// Example: account_pricing
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
