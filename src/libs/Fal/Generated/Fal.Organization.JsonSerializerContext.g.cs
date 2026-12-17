@@ -14,8 +14,9 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<object>), TypeInfoPropertyName = "SystemCollectionsGeneric_ObjectList")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.AuditEvent))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
@@ -39,6 +40,16 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType), TypeInfoPropertyName = "ListOrganizationSpendingAlertsSubjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksSubjectType), TypeInfoPropertyName = "ListOrganizationSpendingLocksSubjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksIsActive), TypeInfoPropertyName = "ListOrganizationSpendingLocksIsActive2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.AuditEvent>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponse2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponseError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponseErrorType), TypeInfoPropertyName = "ListOrganizationAuditEventsResponseErrorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponse3))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponse4))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponse5))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponse6))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponse7))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationBillingEventsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Fal.GetOrganizationBillingEventsResponseBillingEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationBillingEventsResponseBillingEvent))]
@@ -177,6 +188,7 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingAlertsSubjectType?), TypeInfoPropertyName = "NullableListOrganizationSpendingAlertsSubjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksSubjectType?), TypeInfoPropertyName = "NullableListOrganizationSpendingLocksSubjectType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationSpendingLocksIsActive?), TypeInfoPropertyName = "NullableListOrganizationSpendingLocksIsActive2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.ListOrganizationAuditEventsResponseErrorType?), TypeInfoPropertyName = "NullableListOrganizationAuditEventsResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationBillingEventsResponseErrorType?), TypeInfoPropertyName = "NullableGetOrganizationBillingEventsResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationFocusReportResponseErrorType?), TypeInfoPropertyName = "NullableGetOrganizationFocusReportResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.GetOrganizationTeamsResponseErrorType?), TypeInfoPropertyName = "NullableGetOrganizationTeamsResponseErrorType2")]
@@ -202,6 +214,7 @@ namespace Fal
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.DeleteOrganizationSpendingLockResponseErrorType?), TypeInfoPropertyName = "NullableDeleteOrganizationSpendingLockResponseErrorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Fal.AnyOf<string, global::System.Collections.Generic.List<string>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.AuditEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.GetOrganizationBillingEventsResponseBillingEvent>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.GetOrganizationTeamsResponseTeam>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Fal.GetOrganizationUsageResponseTimeSerie>))]
@@ -396,6 +409,10 @@ namespace Fal
                     || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksIsActive)
 
                     || typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksIsActive?)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationAuditEventsResponseErrorType)
+
+                    || typeToConvert == typeof(global::Fal.ListOrganizationAuditEventsResponseErrorType?)
 
                     || typeToConvert == typeof(global::Fal.GetOrganizationBillingEventsResponseErrorType)
 
@@ -602,6 +619,16 @@ namespace Fal
                 if (typeToConvert == typeof(global::Fal.ListOrganizationSpendingLocksIsActive?))
                 {
                     return new global::Fal.JsonConverters.ListOrganizationSpendingLocksIsActiveNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationAuditEventsResponseErrorType))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationAuditEventsResponseErrorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Fal.ListOrganizationAuditEventsResponseErrorType?))
+                {
+                    return new global::Fal.JsonConverters.ListOrganizationAuditEventsResponseErrorTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Fal.GetOrganizationBillingEventsResponseErrorType))
