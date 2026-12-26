@@ -62,6 +62,25 @@ namespace Fal
         /// Path of the file to download<br/>
         /// Example: datasets/images/cat.jpg
         /// </param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::Fal.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> ServerlessDownloadFileWriteToAsync(
+            string file,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::Fal.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Download file<br/>
+        /// Downloads a file by its path. Proxies the underlying storage response.<br/>
+        /// **Required permissions:** `serverless:files:read`. Key presets that include them: `SERVERLESS`, `DEPLOY`, `READONLY`, `FULL`. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).
+        /// </summary>
+        /// <param name="file">
+        /// Path of the file to download<br/>
+        /// Example: datasets/images/cat.jpg
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Fal.ApiException"></exception>
