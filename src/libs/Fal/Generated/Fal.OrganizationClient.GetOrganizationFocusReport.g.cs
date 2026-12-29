@@ -77,6 +77,7 @@ namespace Fal
         /// `source=estimate` for per-team figures.<br/>
         /// **Invoice reports** default to the most recently available billing month.<br/>
         /// **Usage estimates** default to the last 24 hours, with a maximum 90-day date range.<br/>
+        /// With `bound_to_timeframe=true`, an edge is left unaligned (a partial first or last bucket) when aligning it would reach before the earliest available estimate data or exceed the 90-day range.<br/>
         ///     <br/>
         /// **Required permissions:** `account:users:read`, `billing:usage:read`, `auth:keys:read`. Key presets that include them: `BILLING`, `FULL`. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).
         /// </summary>
@@ -170,6 +171,7 @@ namespace Fal
         /// `source=estimate` for per-team figures.<br/>
         /// **Invoice reports** default to the most recently available billing month.<br/>
         /// **Usage estimates** default to the last 24 hours, with a maximum 90-day date range.<br/>
+        /// With `bound_to_timeframe=true`, an edge is left unaligned (a partial first or last bucket) when aligning it would reach before the earliest available estimate data or exceed the 90-day range.<br/>
         ///     <br/>
         /// **Required permissions:** `account:users:read`, `billing:usage:read`, `auth:keys:read`. Key presets that include them: `BILLING`, `FULL`. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).
         /// </summary>
