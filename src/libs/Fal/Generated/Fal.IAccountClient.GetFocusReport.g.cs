@@ -15,6 +15,7 @@ namespace Fal
         /// The report follows the [FinOps FOCUS specification](https://focus.finops.org/) for cloud billing data interoperability.<br/>
         /// **Invoice reports** default to the most recently available billing month.<br/>
         /// **Usage estimates** default to the last 24 hours, with a maximum 90-day date range.<br/>
+        /// With `bound_to_timeframe=true`, an edge is left unaligned (a partial first or last bucket) when aligning it would reach before the earliest available estimate data or exceed the 90-day range.<br/>
         /// **Organization roots** may pass `expand=organization` to report the whole<br/>
         /// organization — each team as a `BillingAccount`, plus per-team `SubAccount`<br/>
         /// attribution under shared (pooled) billing. Without it, the report is<br/>
@@ -89,6 +90,7 @@ namespace Fal
         /// The report follows the [FinOps FOCUS specification](https://focus.finops.org/) for cloud billing data interoperability.<br/>
         /// **Invoice reports** default to the most recently available billing month.<br/>
         /// **Usage estimates** default to the last 24 hours, with a maximum 90-day date range.<br/>
+        /// With `bound_to_timeframe=true`, an edge is left unaligned (a partial first or last bucket) when aligning it would reach before the earliest available estimate data or exceed the 90-day range.<br/>
         /// **Organization roots** may pass `expand=organization` to report the whole<br/>
         /// organization — each team as a `BillingAccount`, plus per-team `SubAccount`<br/>
         /// attribution under shared (pooled) billing. Without it, the report is<br/>
