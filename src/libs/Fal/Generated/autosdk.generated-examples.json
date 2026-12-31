@@ -1036,6 +1036,17 @@
     },
     {
       "Order": 95,
+      "Title": "List Runners",
+      "Slug": "serverlesslistrunners",
+      "Description": "Lists individual runners for the authenticated account. By default, only current runners are returned.\nTo include historical runners, provide both \u0060start\u0060 and \u0060end\u0060 with time zones.\nThe window can span up to 90 days and must start within the last 90 days.\nTo fetch the next page, pass \u0060next_cursor\u0060 as \u0060cursor\u0060 with the same filters.\n\n**Required permissions:** \u0060serverless:runners:read\u0060. Key presets that include them: \u0060SERVERLESS\u0060, \u0060COMPUTE\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
+      "Language": "csharp",
+      "Code": "using var client = new FalClient(apiKey);\nvar response = await client.Serverless.ServerlessListRunnersAsync();\n\n// Example response:\n// {\n//   \u0022runners\u0022: [\n//     {\n//       \u0022runner_id\u0022: \u0022f1e2d3c4-b5a6-4789-abcd-0987654321fe\u0022,\n//       \u0022application\u0022: \u0022my-app\u0022,\n//       \u0022revision_id\u0022: \u00224db8c994-be37-4564-b006-50fd4e26db75\u0022,\n//       \u0022state\u0022: \u0022RUNNING\u0022,\n//       \u0022machine_type\u0022: \u0022GPU-H100\u0022,\n//       \u0022gpu_count\u0022: 1,\n//       \u0022region\u0022: \u0022us\u0022,\n//       \u0022created_at\u0022: null,\n//       \u0022started_at\u0022: \u00222026-12-10T12:00:00Z\u0022,\n//       \u0022finished_at\u0022: null\n//     }\n//   ],\n//   \u0022next_cursor\u0022: null,\n//   \u0022has_more\u0022: false\n// }",
+      "Format": "sdk",
+      "OperationId": "serverlessListRunners",
+      "Setup": "This example assumes \u0060using Fal;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
+    },
+    {
+      "Order": 96,
       "Title": "Logs history (paginated)",
       "Slug": "serverlesslogshistory",
       "Description": "Returns paginated historical logs that match the provided filters.\n\n**Required permissions:** \u0060serverless:logs:read\u0060. Key presets that include them: \u0060SERVERLESS\u0060, \u0060DEPLOY\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1046,7 +1057,7 @@
       "Setup": "This example assumes \u0060using Fal;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 96,
+      "Order": 97,
       "Title": "Logs stream (SSE)",
       "Slug": "serverlesslogsstream",
       "Description": "Streams live logs that match the provided filters using Server-Sent Events.\n\n**Required permissions:** \u0060serverless:logs:read\u0060. Key presets that include them: \u0060SERVERLESS\u0060, \u0060DEPLOY\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1057,7 +1068,7 @@
       "Setup": "This example assumes \u0060using Fal;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 97,
+      "Order": 98,
       "Title": "Stop Runner",
       "Slug": "serverlessstoprunner",
       "Description": "Gracefully stops a serverless runner owned by the authenticated account.\nThe runner stops accepting new requests and finishes in-flight work before shutting down.\n\nSet \u0060replace_first=true\u0060 to start a replacement before stopping this runner.\nThis option applies to deployed application runners, not standalone \u0060fal run\u0060 runners.\n\nA successful response acknowledges the stop request; the runner may still be draining.\nStopping a runner does not change the application\u0027s scaling configuration, so autoscaling may start new runners.\n\n**Required permissions:** \u0060serverless:runners:terminate\u0060. Key presets that include them: \u0060COMPUTE\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1068,7 +1079,7 @@
       "Setup": null
     },
     {
-      "Order": 98,
+      "Order": 99,
       "Title": "Upload file from URL",
       "Slug": "serverlessuploadfromurl",
       "Description": "Creates a new file at the target path by downloading it from the provided URL.\n\n**Required permissions:** \u0060serverless:files:write\u0060. Key presets that include them: \u0060SERVERLESS\u0060, \u0060DEPLOY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1079,7 +1090,7 @@
       "Setup": null
     },
     {
-      "Order": 99,
+      "Order": 100,
       "Title": "Upload local file (multipart/form-data)",
       "Slug": "serverlessuploadlocalfile",
       "Description": "Uploads a local file using multipart/form-data. The file field name must be \u0060file_upload\u0060.\n\n**Required permissions:** \u0060serverless:files:write\u0060. Key presets that include them: \u0060SERVERLESS\u0060, \u0060DEPLOY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1090,7 +1101,7 @@
       "Setup": null
     },
     {
-      "Order": 100,
+      "Order": 101,
       "Title": "Get file ACL",
       "Slug": "getstoragefileacl",
       "Description": "Returns the Access Control List currently applied to a fal CDN file.\n\nThe ACL consists of a default decision (\u0060allow\u0060, \u0060forbid\u0060, or \u0060hide\u0060) plus\noptional per-user rules that override the default. Rule users are returned as\nnicknames where possible.\n\n**Authentication:** Required. The API key must have the \u0060assets:read\u0060 permission.\n    \n\n**Required permissions:** \u0060assets:read\u0060. Key presets that include them: \u0060API\u0060, \u0060SERVERLESS\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1101,7 +1112,7 @@
       "Setup": null
     },
     {
-      "Order": 101,
+      "Order": 102,
       "Title": "Get storage settings",
       "Slug": "getstoragesettings",
       "Description": "Returns the account-level storage lifecycle settings applied to newly uploaded\nfal CDN files:\n\n- \u0060expiration_duration_seconds\u0060: how long files live before being\n  automatically deleted (null disables auto-expiration).\n- \u0060initial_acl\u0060: the default ACL applied to new uploads (null means the\n  system default, which is public).\n\nBoth fields are null when the account has never saved settings.\n\n**Authentication:** Required. The API key must have the \u0060account:settings:read\u0060 permission.\n    \n\n**Required permissions:** \u0060account:settings:read\u0060. Key presets that include them: \u0060API\u0060, \u0060SERVERLESS\u0060, \u0060DEPLOY\u0060, \u0060COMPUTE\u0060, \u0060BILLING\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1112,7 +1123,7 @@
       "Setup": "This example assumes \u0060using Fal;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 102,
+      "Order": 103,
       "Title": "Set file ACL",
       "Slug": "setstoragefileacl",
       "Description": "Replaces the Access Control List of a fal CDN file.\n\nThe ACL consists of a default decision (\u0060allow\u0060, \u0060forbid\u0060, or \u0060hide\u0060) plus\noptional per-user rules that override the default. Rule users may be specified\nby nickname or user ID. Setting \u0060default\u0060 to \u0060allow\u0060 with no rules makes the\nfile public; \u0060forbid\u0060 or \u0060hide\u0060 restricts it to the rules you provide.\n\nRules referencing users that do not exist are dropped. The response reflects\nthe ACL actually applied, so verify it contains the rules you sent.\n\n**Authentication:** Required. The API key must have the \u0060assets:write\u0060 permission.\n    \n\n**Required permissions:** \u0060assets:write\u0060. Key presets that include them: \u0060API\u0060, \u0060SERVERLESS\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1123,7 +1134,7 @@
       "Setup": null
     },
     {
-      "Order": 103,
+      "Order": 104,
       "Title": "Sign file URL",
       "Slug": "signstoragefileurl",
       "Description": "Creates a signed URL that grants temporary access to a fal CDN file,\nregardless of its ACL. Useful for sharing access-restricted files.\n\nThe signature is valid for \u0060expiration_seconds\u0060 (up to 7 days).\n\n**Authentication:** Required. The API key must have the \u0060assets:read\u0060 permission.\n    \n\n**Required permissions:** \u0060assets:read\u0060. Key presets that include them: \u0060API\u0060, \u0060SERVERLESS\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1134,7 +1145,7 @@
       "Setup": null
     },
     {
-      "Order": 104,
+      "Order": 105,
       "Title": "Update storage settings",
       "Slug": "updatestoragesettings",
       "Description": "Replaces the account-level storage lifecycle settings applied to newly\nuploaded fal CDN files. Omitted or null fields are cleared (reset to the\nsystem default), so always send the full desired configuration. Sending an\nempty JSON object \u0060{}\u0060 clears all settings. To change a single setting,\nfirst GET the current settings and PUT the full object back with only that\nfield changed.\n\nA request whose body is not valid JSON (including a zero-length body) or\nwhose Content-Type is not \u0060application/json\u0060 is rejected with a 400\n\u0060validation_error\u0060 and the stored settings are unchanged.\n\nACL rules referencing users that do not exist are dropped. The response\nreflects the settings actually saved, so verify it contains the rules you sent.\n\nThese are the same settings that the per-request\n\u0060X-Fal-Object-Lifecycle-Preference\u0060 header overrides on individual requests.\n\n**Authentication:** Required. The API key must have the \u0060account:settings:write\u0060 permission.\n    \n\n**Required permissions:** \u0060account:settings:write\u0060. Key presets that include them: \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1145,7 +1156,7 @@
       "Setup": "This example assumes \u0060using Fal;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 105,
+      "Order": 106,
       "Title": "Create a workflow",
       "Slug": "createworkflow",
       "Description": "Create a new workflow owned by the authenticated user.\n\n**Authentication:** Required.\n\n**Common Use Cases:**\n- Save a newly built workflow\n- Programmatically provision workflows\n\n**Note:** Workflow names must be unique within your namespace. Creating a\nworkflow with a name you already use returns a 400 validation error.\n    \n\n**Required permissions:** \u0060workflows:write\u0060. Key presets that include them: \u0060SERVERLESS\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1156,7 +1167,7 @@
       "Setup": "This example assumes \u0060using Fal;\u0060 is in scope and \u0060apiKey\u0060 contains the required credential."
     },
     {
-      "Order": 106,
+      "Order": 107,
       "Title": "Get workflow details",
       "Slug": "getworkflow",
       "Description": "Get detailed information about a specific workflow, including its full contents/definition.\n\n**Authentication:** Required.\n\n**Common Use Cases:**\n- Load a workflow for editing\n- View workflow configuration\n- Export workflow definition\n    \n\n**Required permissions:** \u0060workflows:read\u0060. Key presets that include them: \u0060API\u0060, \u0060SERVERLESS\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
@@ -1167,7 +1178,7 @@
       "Setup": null
     },
     {
-      "Order": 107,
+      "Order": 108,
       "Title": "List user workflows",
       "Slug": "listworkflows",
       "Description": "List workflows for the authenticated user with optional search and filtering.\n\n**Features:**\n- Paginated results with cursor-based pagination\n- Search by workflow name or title\n- Filter by model endpoints used in the workflow\n\n**Authentication:** Required. Returns only workflows owned by the authenticated user.\n\n**Common Use Cases:**\n- Display user\u0027s workflow library\n- Search for specific workflows\n- Find workflows using particular models\n    \n\n**Required permissions:** \u0060workflows:read\u0060. Key presets that include them: \u0060API\u0060, \u0060SERVERLESS\u0060, \u0060READONLY\u0060, \u0060FULL\u0060. See [key permissions](https://fal.ai/docs/documentation/model-apis/authentication/key-based#permissions).",
