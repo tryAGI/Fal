@@ -15,6 +15,8 @@ namespace Fal
         /// or a video URL for video-to-image similarity search.<br/>
         /// **2. Filtered Browse** (no `query`, `image_url`, or `video_url`):<br/>
         /// Browse request history with hard filters. Returns results ordered by creation date (newest first).<br/>
+        /// For some high-volume accounts, browsing without `endpoint_id` past the most recent 10,000<br/>
+        /// requests only covers the last 7 days. Pass `endpoint_id` to go further back.<br/>
         /// **3. Semantic + Filters** (search params AND filter params):<br/>
         /// Combine semantic search with hard filters. Filters narrow the candidate set before<br/>
         /// ranking by similarity.<br/>
@@ -94,6 +96,8 @@ namespace Fal
         /// or a video URL for video-to-image similarity search.<br/>
         /// **2. Filtered Browse** (no `query`, `image_url`, or `video_url`):<br/>
         /// Browse request history with hard filters. Returns results ordered by creation date (newest first).<br/>
+        /// For some high-volume accounts, browsing without `endpoint_id` past the most recent 10,000<br/>
+        /// requests only covers the last 7 days. Pass `endpoint_id` to go further back.<br/>
         /// **3. Semantic + Filters** (search params AND filter params):<br/>
         /// Combine semantic search with hard filters. Filters narrow the candidate set before<br/>
         /// ranking by similarity.<br/>
