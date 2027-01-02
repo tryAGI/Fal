@@ -70,6 +70,8 @@ namespace Fal
         /// or a video URL for video-to-image similarity search.<br/>
         /// **2. Filtered Browse** (no `query`, `image_url`, or `video_url`):<br/>
         /// Browse request history with hard filters. Returns results ordered by creation date (newest first).<br/>
+        /// For some high-volume accounts, browsing without `endpoint_id` past the most recent 10,000<br/>
+        /// requests only covers the last 7 days. Pass `endpoint_id` to go further back.<br/>
         /// **3. Semantic + Filters** (search params AND filter params):<br/>
         /// Combine semantic search with hard filters. Filters narrow the candidate set before<br/>
         /// ranking by similarity.<br/>
@@ -167,6 +169,8 @@ namespace Fal
         /// or a video URL for video-to-image similarity search.<br/>
         /// **2. Filtered Browse** (no `query`, `image_url`, or `video_url`):<br/>
         /// Browse request history with hard filters. Returns results ordered by creation date (newest first).<br/>
+        /// For some high-volume accounts, browsing without `endpoint_id` past the most recent 10,000<br/>
+        /// requests only covers the last 7 days. Pass `endpoint_id` to go further back.<br/>
         /// **3. Semantic + Filters** (search params AND filter params):<br/>
         /// Combine semantic search with hard filters. Filters narrow the candidate set before<br/>
         /// ranking by similarity.<br/>
@@ -722,6 +726,43 @@ namespace Fal
                                     innerException: __exception_500,
                                     responseBody: __content_500,
                                     responseObject: __value_500,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
+                            // Older requests are temporarily unavailable. Retry later.
+                            if ((int)__response.StatusCode == 503)
+                            {
+                                string? __content_503 = null;
+                                global::System.Exception? __exception_503 = null;
+                                global::Fal.SearchRequestsResponse7? __value_503 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::Fal.SearchRequestsResponse7.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_503 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_503 = __content_503 is not { Length: > 0 } ? null : global::Fal.SearchRequestsResponse7.FromJson(__content_503, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_503 = __ex;
+                                }
+
+
+                                throw global::Fal.ApiException<global::Fal.SearchRequestsResponse7>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_503 is { Length: > 0 } ? __content_503 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_503,
+                                    responseBody: __content_503,
+                                    responseObject: __value_503,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
